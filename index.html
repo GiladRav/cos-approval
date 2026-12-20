@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; form-action 'none'; base-uri 'none'">
+<title>אישור פעולה מוגנת — Chief of Staff</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>אישור פעולה מוגנת</h1>
+  <p class="lead">ה-Chief of Staff מבקש לבצע את הפעולה הבאה בדיוק כפי שהיא כתובה. האישור תקף רק לפעולה הזו, פעם אחת.</p>
+  <p id="summary" class="summary" dir="auto"></p>
+  <p class="ref">מזהה פעולה: <code id="ref"></code></p>
+  <div id="actions">
+    <button id="approve" type="button">מאשר את הפעולה הזו</button>
+    <button id="decline" type="button" class="secondary">לא מאשר</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script src="config.js"></script>
+<script src="approve.js"></script>
+</body>
+</html>

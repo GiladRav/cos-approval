@@ -1,0 +1,10 @@
+body { font-family: system-ui, "Segoe UI", Arial, sans-serif; margin: 0; background: #f6f7f9; color: #15171a; }
+main { max-width: 36rem; margin: 3rem auto; padding: 1.5rem 2rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-size: 1.35rem; margin: 0 0 .75rem; }
+.lead { color: #4a4f57; }
+.summary { font-size: 1.15rem; font-weight: 600; padding: 1rem; background: #fff7e0; border: 1px solid #e8c66a; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ref { color: #6b7079; font-size: .85rem; }
+button { font: inherit; padding: .6rem 1.2rem; border-radius: 8px; border: 1px solid #1f5fbf; background: #1f5fbf; color: #fff; cursor: pointer; margin-inline-end: .5rem; }
+button.secondary { background: #fff; color: #1f5fbf; }
+button:disabled { opacity: .5; cursor: default; }
+#status { margin-top: 1rem; font-weight: 600; }
