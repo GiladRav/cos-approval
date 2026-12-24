@@ -18,6 +18,7 @@
   function show(ref, summary) {
     $("ref").textContent = ref;
     $("summary").textContent = summary;
+    if (summary.startsWith("HR12 ")) say("יש להשוות את סוג הפעולה והגיבוב המלא לתצוגה שאישרת במחשב. אם אין התאמה יש לבטל.");
   }
   function done(text) {
     $("actions").hidden = true;
@@ -52,6 +53,11 @@
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ code: q.get("code"), code_verifier: tx.verifier, source_reference: tx.ref, summary: tx.summary }),
     }).then((r) => r.json().then((j) => ({ ok: r.ok, j }))).then(({ ok, j }) => {
+      if (tx.summary.startsWith("HR12 ")) {
+        done(ok && j.ok ? "הרישום התקבל. יש לבדוק את תוצאת הבקשה המקורית במחשב. אין לשגר שוב." :
+          "הרישום לא אומת. יש לבדוק את הבקשה המקורית ואת יומן האישורים.");
+        return;
+      }
       if (ok && j.ok && j.duplicate) {
         done(j.status === "RESOLVED"
           ? "הפעולה הזו כבר אושרה ובוצעה. אין צורך באישור נוסף."
@@ -64,7 +70,9 @@
       } else {
         done("האישור לא נרשם (" + String((j && j.error) || "error") + "). שום דבר לא בוצע.");
       }
-    }).catch(() => done("לא ברור אם האישור נרשם. בקש מה-Chief of Staff לנסות שוב."));
+    }).catch(() => done(tx.summary.startsWith("HR12 ") ?
+      "לא ברור אם האישור נרשם. יש לבדוק את הבקשה המקורית ואת יומן האישורים. אין לשגר שוב." :
+      "לא ברור אם האישור נרשם. בקש מה-Chief of Staff לנסות שוב."));
     return;
   }
 
