@@ -15,7 +15,12 @@
   const pageUrl = C.pageUrl;
   const KEY = "cos_approval_tx";
 
+  // Display only. The approved text stays the exact summary below it.
+  const bothRuns = (s) => /^COS pre\+post PR#/.test(s);
+
   function show(ref, summary) {
+    if (bothRuns(summary)) $("lead").textContent = "האישור מתיר שתי הרצות בדיקה של אותה גרסה מאושרת, כפי שהיא כתובה כאן: " +
+      "אחת לפני המיזוג ואחת אחריו, כל עוד האישור בתוקף. הוא לא מתיר פרסום, מיזוג או הפעלה.";
     $("ref").textContent = ref;
     $("summary").textContent = summary;
     if (summary.startsWith("HR12 ")) say("יש להשוות את סוג הפעולה והגיבוב המלא לתצוגה שאישרת במחשב. אם אין התאמה יש לבטל.");
@@ -64,7 +69,7 @@
           : "הפעולה הזו כבר אושרה. אפשר לחזור לשיחה ולבקש לבצע שוב את אותה פעולה בדיוק.");
       } else if (ok && j.ok) {
         const until = new Date(j.expires_at).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
-        done(`אושר. אפשר לחזור לשיחה ולבקש לבצע שוב את אותה פעולה בדיוק (תקף עד ${until}, לשימוש אחד).`);
+        done(`אושר. אפשר לחזור לשיחה ולבקש לבצע שוב את אותה פעולה בדיוק (תקף עד ${until}, ${bothRuns(tx.summary) ? "להרצה אחת לפני המיזוג ואחת אחריו" : "לשימוש אחד"}).`);
       } else if (j && j.outcome === "unknown") {
         done("לא ברור אם האישור נרשם. בקש מה-Chief of Staff לנסות שוב; אם יידרש אישור, פתח את הקישור החדש.");
       } else {
